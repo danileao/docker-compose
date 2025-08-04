@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  app:
+    image: hashicorp/http-echo
+    command: ["-text=Hello Docker Compose"]
+    ports:
+      - "8084:5678"
+
+  tester:
+    image: curlimages/curl
+    depends_on:
+      - app
+    command: ["curl", "http://app:5678"]

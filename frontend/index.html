@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Front com NGINX</title>
+</head>
+
+<body>
+    <h1>Frontend Servido por NGINX</h1>
+    <button onclick="getHello()">Chamar Backend</button>
+    <p id="resposta"></p>
+
+    <script>
+        async function getHello() {
+            const res = await fetch('http://localhost:8084/books');
+            const texto = await res.text();
+            document.getElementById('resposta').innerText = texto;
+        }
+    </script>
+</body>
+
+</html>
